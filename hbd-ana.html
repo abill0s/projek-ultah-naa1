@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💗</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffffff, #ffd6e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* tombol */
+.open-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 20px;
+    background: #ff69b4;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* popup */
+.popup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+/* card */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 380px;
+    max-height: 80vh;
+    overflow-y: auto;
+    text-align: center;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from {transform: scale(0.7); opacity:0;}
+    to {transform: scale(1); opacity:1;}
+}
+
+h1 {
+    color: #ff69b4;
+}
+
+/* FOTO SECTION */
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+/* frame 1 (bulat) */
+.photo1 {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid pink;
+}
+
+/* frame 2 (polaroid) */
+.photo2 {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    padding: 5px;
+    background: white;
+    border: 1px solid #ddd;
+    transform: rotate(-5deg);
+}
+
+/* frame 3 (rounded aesthetic) */
+.photo3 {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #ffd6e8;
+}
+
+/* teks */
+.message {
+    text-align: left;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.close {
+    margin-top: 10px;
+    cursor: pointer;
+    color: #ff69b4;
+}
+
+/* confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openCard()">🎁 Klik sini</button>
+
+<div class="popup" id="popup">
+    <div class="card">
+        <h1>Happy Birthday 🎂</h1>
+
+        <!-- 3 FOTO -->
+        <div class="photos">
+            <img src="with-ana.jpeg" class="photo1">
+            <img src="w-1.jpeg" class="photo2">
+            <img src="w-2.jpeg" class="photo3">
+        </div>
+
+        <!-- PESAN PANJANG -->
+        <div class="message">
+            Selamat ulang tahun ya cantikku 💗✨<br><br>
+
+            Semoga di umur yang sekarang ini, kamu semakin kuat,
+            semakin bahagia, dan semua yang kamu usahakan bisa
+            tercapai satu per satu.<br><br>
+
+            Makasih ya udah jadi teman yang selalu ada,
+            yang selalu bisa diajak cerita, ketawa, bahkan
+            di saat random sekalipun 😆<br><br>
+
+            Aku harap ke depan kita masih bisa terus bareng,
+            ngelewatin banyak hal seru lainnya.<br><br>
+
+            Jangan lupa selalu jaga kesehatan,
+            dan jangan terlalu keras sama diri sendiri ya 🌸<br><br>
+
+            Once again, happy birthday 🎉💗
+        </div>
+
+        <p>–From NHA 🌷</p>
+
+        <div class="close" onclick="closeCard()">Tutup</div>
+    </div>
+</div>
+
+<script>
+function openCard() {
+    document.getElementById("popup").style.display = "flex";
+    startConfetti();
+}
+
+function closeCard() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function startConfetti() {
+    for (let i = 0; i < 120; i++) {
+        let c = document.createElement("div");
+        c.classList.add("confetti");
+
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.animationDuration = (Math.random()*3+2)+"s";
+        c.style.background = randomColor();
+
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff69b4","#ffc0cb","#ffffff","#ff85c1"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+</script>
+
+</body>
+</html>
